@@ -1,4 +1,4 @@
-# Appendix: Updated list of datasets
+# Appendix 1: Updated list of datasets
 
 Apart from those listed in the book, the package `statforbiology` contains many other dataset and the list is continuously updated. In this section you will find the full list of available datasets.
 
@@ -334,13 +334,22 @@ Exemplary and simple dataset for multivariate analyses, such as MANOVA. It refer
 
 Six rotations were compared in two agricultural systems (BIO and LOW) on a complete block design with three replicates. After six years, 10 soil cores were taken from each sub-plot and soil seed bank was counted. Dataset was taken from @graziani_2012 and it was modified to meet teaching purposes.
 
-1. Sample (numeric): cod for each soil core
+1. Sample (numeric): code for each soil core
 2. Block (numerical coding): code for the block
 3. Plot (numerical coding): code for plots
 4. Treatment (numerical coding): code for treatment levels (12 combinations)
 5. System (character): the systems under comparison
 6. Rotation (character): the rotations under comparison
 7. noSeeds (numeric): counts of weed seed in each soil core
+
+## `Seeds` {#Seeds .unnumbered}
+
+Four treatments were compared for the percentage of germinated seeds  15 days after the beginning of the germination assay.
+
+1. Treatments (character coding)
+2. nGerm (numeric): number of germinated seeds
+3. nSeeds (numeric): total number of seeds submitted to the germination assay, in each Petri dish
+4. PercentGerm (numeric): Percentage of germinated seeds
 
 ## `Sinapis` {#sinapis .unnumbered}
 

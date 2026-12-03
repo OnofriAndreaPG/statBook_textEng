@@ -64,3 +64,61 @@ tab
 
 Due to its complexity, this method is not recommended for pairwise comparisons with balanced experiments, while it can turn out useful in other cases, for example with strongly unbalanced data.
 
+## Back-transformations with 'emmeans'
+
+There is one very widespread transformation that was only mentioned in my book, but is rather widespread in practice, which is the so-called angular transformation. It is defined as:
+
+$$W = \arcsin{\sqrt{P/100}}$$
+
+and the results is expressed in radians.
+
+```{r}
+library(statforbiology)
+library(emmeans)
+dataset <- getAgroData("Seeds")
+dataset$angPerc <- asin(sqrt(dataset$PercentGerm/100))
+head(dataset)
+
+# Analyses on transformed data
+model <- lm(angPerc ~ Treatments, data = dataset)
+tab <- emmeans(model, ~Treatments)
+tab
+```
+
+
+The back-transformation is:
+
+$$P = 100 \, \left( \sin{W} \right) ^2 $$
+
+In order to back-transform, we can use the technique shown in the book, based on updating the 'reference grid' for the model and specifying the transformation that has been made.
+
+```{r}
+updGrid <- update(ref_grid(model),  tran = make.tran("asin.sqrt", 100))
+emmeans(updGrid, ~Treatments, type = "response")
+```
+
+The transformation can be more understandable if the transformed data (angles) are expressed as degrees instead of randians. In this case, the transformation is:
+
+$$W = \arcsin{\sqrt{P/100}} \, \left(\frac{180}{\pi} \right)$$
+
+while the back-transformation is:
+
+$$P = 100 \, \sin \left[W \frac{\pi}{180} \right]^2 $$
+Both the transformation and the back-transformation are implemented in the 'statforbiology' package, respectively as the functions `angularTransform()` and `backAngularTransform()`
+
+```{r}
+# Angular tranformation (in radians, not degrees)
+dataset$angPerc2 <- angularTransform(dataset$PercentGerm)
+
+
+# Analyses on transformed data
+model <- lm(angPerc2 ~ Treatments, data = dataset)
+tab <- emmeans(model, ~Treatments)
+tab
+
+# Back-transformation
+my.rg2 <- update(ref_grid(model), tran = backAngularTransform())
+emmeans(my.rg2, ~Treatments, type = "response")
+```
+
+
