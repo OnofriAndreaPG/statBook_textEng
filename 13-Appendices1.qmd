@@ -213,10 +213,10 @@ An experiment to assess the effect of four different fertilizers on lettuce yiel
 
 ## `maizeMET` {#maizeMET .unnumbered}
 
-A multi-environment experiment in mazie, with four genotypes and 14 environments. The data represent the average yields for each genotype in each environment. This dataset is presented in @piepho_1998 and it can be used to reproduce the analyses presented there.
+A multi-environment experiment in mazie, with four cropping systems and 14 environments. The data represent the average yields for each system in each environment. This dataset is presented in @piepho_1998 and it can be used to reproduce the analyses presented there.
 
 1. Env (numeric coding): code for the environment
-2. Gen (character): code for the genotype
+2. System (character): code for the cropping system
 3. Yield (numeric): maize yield in tons per hectar
 
 ## `metamitron` {#metamitron .unnumbered}
