@@ -37,4 +37,3 @@ knitr::include_graphics("_images/Esercizio2.7.xls.png")
 
 
 
-'agricolae'
