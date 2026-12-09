@@ -1,4 +1,8 @@
-# Appendix 1: Updated list of datasets
+# Appendix 1: List of *errata*
+
+1. For Exercise 5.3, the correct standard deviation is 0.3696
+
+# Appendix 2: Updated list of datasets
 
 Apart from those listed in the book, the package `statforbiology` contains many other dataset and the list is continuously updated. In this section you will find the full list of available datasets.
 
